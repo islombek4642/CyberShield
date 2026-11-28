@@ -46,7 +46,7 @@ export class TrafficWebSocketClient {
       this.ws.onerror = () => {
         this.onStatusCallback(false);
       };
-    } catch (e) {
+    } catch {
       this.onStatusCallback(false);
     }
   }

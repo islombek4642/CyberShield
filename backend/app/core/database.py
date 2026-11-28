@@ -17,7 +17,7 @@ try:
         pass
 except Exception:
     # Graceful fallback to SQLite so dev and tests never fail due to missing local DB
-    fallback_url = "sqlite:///c:/CyberShield/backend/cybershield.db"
+    fallback_url = f"sqlite:///{settings.SQLITE_DB_PATH.as_posix()}"
     engine = create_engine(fallback_url, connect_args={"check_same_thread": False})
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

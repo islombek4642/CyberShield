@@ -6,9 +6,10 @@ from typing import Dict, Any, Optional, List
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+from app.core.config import settings
 from app.services.dataset_service import DatasetCleaner
 
-MODEL_DIR = "c:/CyberShield/backend/app/ml/saved_models"
+MODEL_DIR = str(settings.MODEL_DIR)
 
 class MLService:
     _models: Dict[str, Any] = {}
@@ -115,7 +116,7 @@ class MLService:
         else:
             # Namuna datasetdan avtomatik o'qitish
             sample_file = "cic_ids2017_sample.csv" if dataset_type == "CIC-IDS2017" else "unsw_nb15_sample.csv"
-            sample_path = os.path.join("c:/CyberShield/datasets/samples", sample_file)
+            sample_path = os.path.join(str(settings.DATASETS_SAMPLE_DIR), sample_file)
             if os.path.exists(sample_path):
                 cls.train_model(sample_path, dataset_type=dataset_type, n_estimators=25)
             else:

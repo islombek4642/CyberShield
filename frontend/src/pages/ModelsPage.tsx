@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ConfusionMatrixView } from '../components/ml/ConfusionMatrixView';
 import { MLMetrics } from '../types';
-import { RefreshCw, Play } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 
 interface ModelsPageProps {
   metrics: MLMetrics | null;

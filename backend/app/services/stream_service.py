@@ -4,10 +4,12 @@ import os
 import pandas as pd
 from typing import List, Dict, Any, Optional
 from fastapi import WebSocket
+from app.core.config import settings
 from app.core.database import SessionLocal
 from app.services.ml_service import MLService
 from app.services.incident_service import IncidentService
 from app.services.alert_service import AlertDispatcher
+from app.models.bot_link import BotLink
 from app.models.incident import IncidentSeverity
 
 class TrafficStreamManager:
@@ -23,7 +25,7 @@ class TrafficStreamManager:
     def load_dataset(self, dataset_type: str = "CIC-IDS2017"):
         self.dataset_type = dataset_type
         sample_file = "cic_ids2017_sample.csv" if dataset_type == "CIC-IDS2017" else "unsw_nb15_sample.csv"
-        path = os.path.join("c:/CyberShield/datasets/samples", sample_file)
+        path = os.path.join(str(settings.DATASETS_SAMPLE_DIR), sample_file)
         if os.path.exists(path):
             self._df = pd.read_csv(path)
             self._current_index = 0
@@ -102,7 +104,12 @@ class TrafficStreamManager:
                         }
                         # Agar High yoki Critical bo'lsa, alert jo'natamiz
                         if incident.severity in [IncidentSeverity.CRITICAL, IncidentSeverity.HIGH]:
-                            asyncio.create_task(AlertDispatcher.dispatch_telegram_alert(incident))
+                            active_links = db.query(BotLink).filter(BotLink.is_active == True, BotLink.telegram_chat_id.isnot(None)).all()
+                            if active_links:
+                                for link in active_links:
+                                    asyncio.create_task(AlertDispatcher.dispatch_telegram_alert(incident, chat_id=link.telegram_chat_id))
+                            else:
+                                asyncio.create_task(AlertDispatcher.dispatch_telegram_alert(incident))
                     finally:
                         db.close()
 

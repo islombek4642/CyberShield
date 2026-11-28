@@ -1,13 +1,20 @@
 import os
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional
 
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file="c:/CyberShield/.env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=str(PROJECT_ROOT / ".env"), extra="ignore")
 
     PROJECT_NAME: str = "CyberShield Security Operations Platform"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
+    BASE_DIR: Path = PROJECT_ROOT
+    DATASETS_SAMPLE_DIR: Path = PROJECT_ROOT / "datasets" / "samples"
+    MODEL_DIR: Path = PROJECT_ROOT / "backend" / "app" / "ml" / "saved_models"
+    SQLITE_DB_PATH: Path = PROJECT_ROOT / "backend" / "cybershield.db"
     
     # Secrets / JWT
     JWT_SECRET: str = "cybershield_super_secret_jwt_key_2026_soc"

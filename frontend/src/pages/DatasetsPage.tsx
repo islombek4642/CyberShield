@@ -1,5 +1,5 @@
 import React from 'react';
-import { Database, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Database } from 'lucide-react';
 
 export const DatasetsPage: React.FC = () => {
   return (

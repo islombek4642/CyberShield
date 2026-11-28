@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Shield, Key, CheckCircle } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 export const SettingsPage: React.FC = () => {
   const [copied, setCopied] = useState(false);

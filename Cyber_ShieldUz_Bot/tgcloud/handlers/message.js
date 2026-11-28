@@ -87,6 +87,31 @@ export default async function (message, ctx) {
     return;
   }
 
+  if (text === '/history') {
+    const summary = await getSecuritySummary();
+    const latest = summary?.latest_incidents || [];
+
+    if (latest.length === 0) {
+      await api.sendMessage({
+        chat_id: chatId,
+        text: `📜 *Oxirgi hodisalar:* Hozircha aniqlangan insidentlar yo'q.`,
+        parse_mode: 'Markdown',
+      });
+      return;
+    }
+
+    const lines = latest.map(
+      (inc) =>
+        `• \`#${inc.id}\` *${inc.attack_type}* (${inc.severity}) — \`${inc.source_ip}\` → \`${inc.dest_ip}\` [${inc.status}] (${inc.timestamp})`
+    );
+    await api.sendMessage({
+      chat_id: chatId,
+      text: `📜 *Oxirgi ${latest.length} ta aniqlangan hodisa:*\n\n${lines.join('\n')}`,
+      parse_mode: 'Markdown',
+    });
+    return;
+  }
+
   if (text.startsWith('/link')) {
     const parts = text.split(' ');
     if (parts.length < 2) {

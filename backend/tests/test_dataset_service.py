@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import pytest
 import pandas as pd
 import numpy as np
@@ -31,8 +32,9 @@ def test_clean_flow_dataframe_handles_inf_and_nan():
     assert len(cleaned_df) == 3
 
 def test_real_sample_files_detection_and_cleaning():
-    cic_path = "c:/CyberShield/datasets/samples/cic_ids2017_sample.csv"
-    unsw_path = "c:/CyberShield/datasets/samples/unsw_nb15_sample.csv"
+    samples_dir = Path(__file__).resolve().parents[2] / "datasets" / "samples"
+    cic_path = str(samples_dir / "cic_ids2017_sample.csv")
+    unsw_path = str(samples_dir / "unsw_nb15_sample.csv")
     
     assert os.path.exists(cic_path)
     assert os.path.exists(unsw_path)

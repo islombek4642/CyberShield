@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Pause, Zap, Database } from 'lucide-react';
+import { Play, Pause, Database } from 'lucide-react';
 import { KpiCards } from '../components/dashboard/KpiCards';
 import { TrafficChart } from '../components/dashboard/TrafficChart';
 import { AttackDistributionChart } from '../components/dashboard/AttackDistributionChart';

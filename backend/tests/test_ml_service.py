@@ -1,10 +1,11 @@
 import pytest
 import os
+from pathlib import Path
 from app.services.ml_service import MLService
 
 def test_train_and_predict_flow():
     # 1. Train sample model on CIC-IDS2017
-    sample_path = "c:/CyberShield/datasets/samples/cic_ids2017_sample.csv"
+    sample_path = str(Path(__file__).resolve().parents[2] / "datasets" / "samples" / "cic_ids2017_sample.csv")
     assert os.path.exists(sample_path)
     
     metrics = MLService.train_model(dataset_path=sample_path, dataset_type="CIC-IDS2017", n_estimators=20)

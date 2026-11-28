@@ -1,5 +1,7 @@
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Query
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect, Query
 from typing import Dict, Any
+from app.api.v1.auth import get_current_user
+from app.models.user import User
 from app.services.stream_service import stream_manager
 
 router = APIRouter(prefix="/stream", tags=["Real-time Traffic Stream"])
@@ -21,7 +23,8 @@ async def websocket_traffic_stream(websocket: WebSocket):
 async def control_stream(
     action: str = Query("start"),
     speed: float = Query(1.0, ge=0.2, le=10.0),
-    dataset_type: str = Query("CIC-IDS2017")
+    dataset_type: str = Query("CIC-IDS2017"),
+    current_user: User = Depends(get_current_user),
 ) -> Dict[str, Any]:
     """Jonli simulyatsiyani boshlash, to'xtatish yoki tezligini o'zgartirish."""
     stream_manager.set_speed(speed)

@@ -6,7 +6,8 @@ Write-Host "==========================================================" -Foregro
 
 # 1. Backendni yangi PowerShell oynasida ishga tushirish
 Write-Host "[1/3] FastAPI Backend ishga tushirilmoqda (Port: 8000)..." -ForegroundColor Green
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$PSScriptRoot\backend'; uvicorn app.main:app --reload --host 127.0.0.1 --port 8000"
+$backendPython = if (Test-Path "$PSScriptRoot\backend\.venv\Scripts\python.exe") { ".\.venv\Scripts\python.exe" } else { "python" }
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$PSScriptRoot\backend'; & '$backendPython' -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000"
 
 Start-Sleep -Seconds 2
 

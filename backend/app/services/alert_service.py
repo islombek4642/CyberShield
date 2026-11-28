@@ -2,7 +2,7 @@ import httpx
 import logging
 from typing import Optional
 from app.core.config import settings
-from app.models.incident import Incident
+from app.models.incident import Incident, IncidentSeverity
 
 logger = logging.getLogger("AlertDispatcher")
 
@@ -12,13 +12,14 @@ class AlertDispatcher:
         """
         Telegram orqali xavfli insident haqida inline tugmali alert yuboradi.
         """
-        severity_emoji = "🔴" if incident.severity == "CRITICAL" else "🟠" if incident.severity == "HIGH" else "🟡"
+        sev_value = incident.severity.value if hasattr(incident.severity, "value") else str(incident.severity)
+        severity_emoji = "🔴" if incident.severity == IncidentSeverity.CRITICAL else "🟠" if incident.severity == IncidentSeverity.HIGH else "🟡"
         
         text = (
             f"🚨 *KIBERXAVFSIZLIK OGOHLANTIRISHI* 🚨\n\n"
             f"*Insident ID:* `#{incident.id}`\n"
             f"*Hujum turi:* `{incident.attack_type}`\n"
-            f"*Xavf darajasi:* {severity_emoji} `{incident.severity}`\n"
+            f"*Xavf darajasi:* {severity_emoji} `{sev_value}`\n"
             f"*Manba (Source):* `{incident.source_ip}`\n"
             f"*Nishon (Target):* `{incident.dest_ip}:{incident.dest_port}`\n"
             f"*Ishonch (Confidence):* `{int(incident.confidence * 100)}%`\n"

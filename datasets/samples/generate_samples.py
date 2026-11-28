@@ -200,5 +200,7 @@ def generate_unsw_nb15_sample(output_path: str, n_rows: int = 10000):
     print(f"Generated UNSW-NB15 sample: {output_path} ({len(df)} rows)")
 
 if __name__ == "__main__":
-    generate_cic_ids_sample("c:/CyberShield/datasets/samples/cic_ids2017_sample.csv")
-    generate_unsw_nb15_sample("c:/CyberShield/datasets/samples/unsw_nb15_sample.csv")
+    from pathlib import Path
+    samples_dir = Path(__file__).resolve().parent
+    generate_cic_ids_sample(str(samples_dir / "cic_ids2017_sample.csv"))
+    generate_unsw_nb15_sample(str(samples_dir / "unsw_nb15_sample.csv"))
