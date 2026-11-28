@@ -184,17 +184,18 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-200">
+    <div className="h-screen flex flex-col bg-[#0b0f19] text-slate-200 overflow-hidden">
       <Navbar user={user} isConnected={isConnected} onLogout={handleLogout} />
 
-      <div className="flex">
+      <div className="flex flex-1 overflow-hidden">
         <Sidebar
           currentTab={currentTab}
           onTabChange={setCurrentTab}
           unreadIncidentsCount={summary?.new || 0}
         />
 
-        <main className="flex-1 p-6 max-w-7xl mx-auto overflow-y-auto">
+        <main className="flex-1 p-6 overflow-y-auto">
+          <div className="max-w-7xl mx-auto">
           {currentTab === 'dashboard' && (
             <DashboardPage
               summary={summary}
@@ -223,6 +224,7 @@ export const App: React.FC = () => {
           )}
 
           {currentTab === 'settings' && <SettingsPage />}
+          </div>
         </main>
       </div>
     </div>

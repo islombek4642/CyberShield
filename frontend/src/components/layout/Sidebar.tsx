@@ -17,7 +17,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onTabChange, unrea
   ];
 
   return (
-    <aside className="w-64 border-r border-slate-800 bg-slate-900/60 backdrop-blur min-h-[calc(100vh-4rem)] p-4 flex flex-col justify-between">
+    <aside className="w-64 shrink-0 border-r border-slate-800 bg-slate-900/60 backdrop-blur h-full overflow-y-auto p-4 flex flex-col justify-between">
       <div className="space-y-1">
         <div className="px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
           Monitoring Center

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Activity, Wifi, WifiOff, LogOut, Bell } from 'lucide-react';
+import { Shield, Wifi, WifiOff, LogOut } from 'lucide-react';
 import { User } from '../../types';
 
 interface NavbarProps {
@@ -10,7 +10,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ user, isConnected, onLogout }) => {
   return (
-    <header className="h-16 border-b border-slate-800 bg-slate-900/80 backdrop-blur px-6 flex items-center justify-between sticky top-0 z-50">
+    <header className="h-16 shrink-0 border-b border-slate-800 bg-slate-900/80 backdrop-blur px-6 flex items-center justify-between z-50">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-lg bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
           <Shield className="w-6 h-6 text-indigo-400" />
