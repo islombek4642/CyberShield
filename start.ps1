@@ -13,7 +13,7 @@ Start-Sleep -Seconds 2
 
 # 2. Frontendni yangi PowerShell oynasida ishga tushirish
 Write-Host "[2/3] React SOC Dashboard ishga tushirilmoqda (Port: 5173)..." -ForegroundColor Green
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$PSScriptRoot\frontend'; npm run dev"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$PSScriptRoot\frontend'; if (-not (Test-Path 'node_modules')) { Write-Host 'Frontend kutubxonalari o`rnatilmoqda...' -ForegroundColor Yellow; npm install }; npm run dev"
 
 Start-Sleep -Seconds 3
 
